@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Opera & Ballet | Великие театры мира</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            color: #1a1e2b;
+            line-height: 1.4;
+        }
+        h1, h2, .gold-text {
+            color: #D4AF37;
+        }
+        .bg-dark-blue { background-color: #0B1C3A; }
+        .bg-dark-green { background-color: #0F2E24; }
+        .accent-red { color: #B22234; }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0B1C3A 0%, #0F2E24 100%);
+            padding: 3rem 0 4rem 0;
+            border-bottom: 4px solid #D4AF37;
+        }
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #F3E5AB, #D4AF37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #e0e4f0;
+            max-width: 700px;
+            margin-top: 1rem;
+        }
+        .hero-sub {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero-sub span {
+            background: rgba(255,255,240,0.08);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #D4AF37;
+            font-weight: 500;
+        }
+        .hero-sub i {
+            margin-right: 8px;
+            color: #B22234;
+        }
+        .filter-bar {
+            margin: 2rem 0 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .filter-chip {
+            background: #f5f5f7;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .filter-chip.active, .filter-chip:hover {
+            background: #0B1C3A;
+            color: #D4AF37;
+            border-color: #D4AF37;
+        }
+        .theaters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 5rem;
+        }
+        .theater-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid #eceef2;
+        }
+        .theater-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -15px rgba(11,28,58,0.2);
+        }
+        .card-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background-color: #eef2f5;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .theater-card:hover .card-img img {
+            transform: scale(1.03);
+        }
+        .card-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(11,28,58,0.85);
+            color: #D4AF37;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+        .card-content {
+            padding: 1.5rem;
+        }
+        .card-content h3 {
+            font-size: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: #0B1C3A;
+            margin-bottom: 0.35rem;
+        }
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #B22234;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+        .card-desc {
+            color: #2c3147;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1.2rem;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e9ecf0;
+            padding-top: 1rem;
+        }
+        .theater-type {
+            background: #F2F0E6;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #0F2E24;
+        }
+        .detail-link {
+            color: #D4AF37;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .detail-link:hover {
+            color: #B22234;
+        }
+        .inspire-section {
+            background-color: #0F2E24;
+            padding: 3rem 2rem;
+            border-radius: 48px;
+            margin: 2rem 0 3rem;
+            text-align: center;
+            color: #F0F2F5;
+        }
+        .inspire-section i {
+            font-size: 2rem;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        .inspire-section p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .inspire-section .author {
+            margin-top: 1rem;
+            color: #D4AF37;
+        }
+        footer {
+            background-color: #0B1C3A;
+            color: #ccc;
+            padding: 2.5rem 0 1.8rem;
+            margin-top: 3rem;
+            border-top: 3px solid #B22234;
+        }
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .footer-logo h3 {
+            color: #D4AF37;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+        }
+        .footer-links a {
+            color: #e0e0e0;
+            margin-left: 1.5rem;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #8e9aaf;
+        }
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 2.2rem; }
+            .theaters-grid { grid-template-columns: 1fr; }
+            .inspire-section p { font-size: 1rem; }
+            .footer-inner { flex-direction: column; text-align: center; }
+            .footer-links a { margin: 0 0.8rem; }
+        }
+        button {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container hero-content">
+        <h1>✦ GRAND OPERA & BALLET ✦</h1>
+        <p>Легендарные театры мира, где оживает искусство оперы и балета. Архитектура, история и величие сцены.</p>
+        <div class="hero-sub">
+            <span><i class="fas fa-landmark"></i> 12+ ведущих сцен</span>
+            <span><i class="fas fa-globe-europe"></i> 6 континентов</span>
+            <span><i class="fas fa-ticket-alt"></i> Вечная классика</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="filter-bar">
+        <button class="filter-chip active">Все театры</button>
+        <button class="filter-chip">Оперные дома</button>
+        <button class="filter-chip">Балетные сцены</button>
+        <button class="filter-chip">Шедевры архитектуры</button>
+    </div>
+
+    <div class="theaters-grid" id="theatersGrid">
+        <!-- 1. Большой театр, Москва (реальное фото) -->
+        <div class="theater-card">
+            <div class="card-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Bolshoi_Theatre_%28js%29.jpg/1024px-Bolshoi_Theatre_%28js%29.jpg" alt="Большой театр, Москва">
+                <div class="card-badge">Икона балета</div>
+            </div>
+            <div class="card-content">
+                <h3>Большой театр</h3>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Москва, Россия</div>
+                <div class="card-desc">Историческая сцена мирового балета и оперы. "Лебединое озеро", роскошный зал с золотым декором.</div>
+                <div class="card-footer"><span class="theater-type">Опера / Балет</span><a href="#" class="detail-link">Подробнее <i class="fas fa-arrow-right"></i></a></div>
+            </div>
+        </div>
+
+        <!-- 2. Ла Скала, Милан -->
+        <div class="theater-card">
+            <div class="card-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Teatro_alla_Scala_in_Milan_-_The_Opera_House_2015.jpg/1024px-Teatro_alla_Scala_in_Milan_-_The_Opera_House_2015.jpg" alt="La Scala Milan">
+                <div class="card-badge">Оперный храм</div>
+            </div>
+            <div class="card-content">
+                <h3>Teatro alla Scala</h3>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Милан, Италия</div>
+                <div class="card-desc">Эпицентр оперного искусства. Неоклассический интерьер, великолепная акустика и традиции бельканто.</div>
+                <div class="card-footer"><span class="theater-type">Опера</span><a href="#" class="detail-link">Подробнее <i class="fas fa-arrow-right"></i></a></div>
+            </div>
+        </div>
+
+        <!-- 3. Сиднейский оперный театр (знаменитые паруса) -->
+        <div class="theater-card">
+            <div class="card-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Sydney_Opera_House_Sails_at_Sunset.jpg/1024px-Sydney_Opera_House_Sails_at_Sunset.jpg" alt="Sydney Opera House">
+                <div class="card-badge">Современный шедевр</div>
+            </div>
+            <div class="card-content">
+                <h3>Сиднейский оперный театр</h3>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Сидней, Австралия</div>
+                <div class="card-desc">Уникальная парусная архитектура ЮНЕСКО. Сцены оперы, балета и театральные фестивали.</div>
+                <div class="card-footer"><span class="theater-type">Опера / Балет</span><a href="#" class="detail-link">Подробнее <i class="fas fa-arrow-right"></i></a></div>
+            </div>
+        </div>
+
+        <!-- 4. Венская опера -->
+        <div class="theater-card">
+            <div class="card-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Wiener_Staatsoper_abends_1.jpg/1024px-Wiener_Staatsoper_abends_1.jpg" alt="Vienna State Opera">
+                <div class="card-badge">Имперский блеск</div>
+            </div>
+            <div class="card-content">
+                <h3>Венская государственная опера</h3>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Вена, Австрия</div>
+                <div class="card-desc">Один из ведущих оперных театров мира, Венский филармонический оркестр и балетные премьеры.</div>
+                <div class="card-footer"><span class="theater-type">Опера / Балет</span><a href="#" class="detail-link">Подробнее <i class="fas fa-arrow-right"></i></a></div>
+            </div>
+        </div>
+
+        <!-- 5. Метрополитен-опера, Нью-Йорк -->
+        <div class="theater-card">
+            <div class="card-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Metropolitan_Opera_House_%28Lincoln_Square%29_May_2022.jpg/1024px-Metropolitan_Opera_House_%28Lincoln_Square%29_May_2022.jpg" alt="Metropolitan Opera">
+                <div class="card-badge">Нью-Йоркский блеск</div>
+            </div>
+            <div class="card-content">
+                <h3>Метрополитен-опера</h3>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Нью-Йорк, США</div>
+                <div class="card-desc">Крупнейшая оперная сцена США. Современные постановки, зал на 3800 мест и трансляции в кинотеатрах.</div>
+                <div class="card-footer"><span class="theater-type">Опера</span><a href="#" class="detail-link">Подробнее <i class="fas fa-arrow-right"></i></a></div>
+            </div>
+        </div>
+
+        <!-- 6. Мариинский театр, Санкт-Петербург -->
+        <div class="theater-card">
+            <div class="card-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Mariinsky_Theatre_%283%29.jpg/1024px-Mariinsky_Theatre_%283%29.jpg" alt="Mariinsky Theatre">
+                <div class="card-badge">Русская школа</div>
+            </div>
+            <div class="card-content">
+                <h3>Мариинский театр</h3>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Санкт-Петербург, Россия</div>
+                <div class="card-desc">Один из старейших музыкальных театров, родина балетов Чайковского. Неповторимая акустика.</div>
+                <div class="card-footer"><span class="theater-type">Балет / Опера</span><a href="#" class="detail-link">Подробнее <i class="fas fa-arrow-right"></i></a></div>
+            </div>
+        </div>
+
+        <!-- 7. Королевский театр Ковент-Гарден, Лондон -->
+        <div class="theater-card">
+            <div class="card-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Royal_Opera_House_-_panoramio_%281%29.jpg/1024px-Royal_Opera_House_-_panoramio_%281%29.jpg" alt="Royal Opera House London">
+                <div class="card-badge">Королевская сцена</div>
+            </div>
+            <div class="card-content">
+                <h3>Королевский театр Ковент-Гарден</h3>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Лондон, Великобритания</div>
+                <div class="card-desc">Королевский балет и опера. Элегантный красный зал, постановки от классики до avant-garde.</div>
+                <div class="card-footer"><span class="theater-type">Балет / Опера</span><a href="#" class="detail-link">Подробнее <i class="fas fa-arrow-right"></i></a></div>
+            </div>
+        </div>
+
+        <!-- 8. Опера Гарнье, Париж (дворец) -->
+        <div class="theater-card">
+            <div class="card-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Palais_Garnier_2017.jpg/1024px-Palais_Garnier_2017.jpg" alt="Opéra Garnier Paris">
+                <div class="card-badge">Архитектурный шедевр</div>
+            </div>
+            <div class="card-content">
+                <h3>Опера Гарнье (Париж)</h3>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Париж, Франция</div>
+                <div class="card-desc">Самый знаменитый оперный театр в стиле боз-ар, символ парижской роскоши и балета.</div>
+                <div class="card-footer"><span class="theater-type">Опера / Балет</span><a href="#" class="detail-link">Подробнее <i class="fas fa-arrow-right"></i></a></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="inspire-section">
+        <i class="fas fa-feather-alt"></i>
+        <p>"Танец — это поэзия, где каждое движение — слово. Опера — это свет, что поёт в темноте зала."</p>
+        <div class="author">— Из архива великих сцен</div>
+        <div style="margin-top: 1.5rem; font-size: 0.9rem; color:#D4AF37;"><i class="fas fa-theater-masks"></i> Искусство, объединяющее эпохи</div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <h3>Opera & Ballet Worldwide</h3>
+                <div style="font-size: 0.8rem; color:#B22234;">величие сцены</div>
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-twitter"></i> X</a>
+                <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+                <a href="#"><i class="fas fa-envelope"></i> Пресса</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <span>© 2025 Grand Opera & Ballet Guide. Фотографии из открытых источников (Wikimedia Commons, лицензия CC BY-SA / свободные). Все права на фото принадлежат авторам.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        const filterChips = document.querySelectorAll('.filter-chip');
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', function() {
+                filterChips.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                const grid = document.getElementById('theatersGrid');
+                if(grid) grid.style.opacity = '0.95';
+                setTimeout(() => { if(grid) grid.style.opacity = '1'; }, 150);
+            });
+        });
+        const detailLinks = document.querySelectorAll('.detail-link');
+        detailLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('✨ Добро пожаловать в мир оперы и балета! Полная история и афиша — скоро на сайте. ✨');
+            });
+        });
+    })();
+</script>
+</body>
+</html>
